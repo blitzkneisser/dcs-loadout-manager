@@ -13,6 +13,7 @@ src\Updater.cs
 src\Catalog.cs
 src\Presets.cs
 src\Controls.cs
+src\Support.cs
 src\Pictures.cs
 src\StationView.cs
 src\Panels.cs

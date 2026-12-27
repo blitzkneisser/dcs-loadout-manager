@@ -24,6 +24,28 @@ static class UiTest
     static void Choose(string contains) { foreach (Weapon w in Get<Catalog>("catalog").Weapons.Values) if (w.Name.Contains(contains) && (Get<MiniToggle>("risk").On || Get<Aircraft>("aircraft").Station(Get<int>("station")).Allows(w.Clsid))) { typeof(MainForm).GetField("choice", Hidden).SetValue(form, w); Get<ItemList>("weapons").Select(w, true); Call("ShowInfo"); return; } Check("weapon " + contains + " is offered", false); }
     static bool Dirty { get { return (bool)typeof(MainForm).GetProperty("Dirty", Hidden).GetValue(form, null); } }
 
+    // The Support button opens the window; its two buttons lead to the right pages (no browser is started here); Esc closes it.
+    static void Support()
+    {
+        List<string> opened = new List<string>(); SupportDialog.Open = delegate(string u) { opened.Add(u); }; bool shown = false, readable = true; MethodInfo click = typeof(Control).GetMethod("OnClick", Hidden);
+        RoundButton button = null; foreach (Control c in Get<Control>("header").Controls) if (c.Text.EndsWith(" Support")) button = (RoundButton)c;
+        Check("support button is in the header", button != null && button.Visible); if (button == null) return;
+        foreach (Control c in button.Parent.Controls) if (c != button && c.Visible && c.Bounds.IntersectsWith(button.Bounds)) Check("support button covers " + c.Text, false);
+        System.Windows.Forms.Timer t = new System.Windows.Forms.Timer(); t.Interval = 400;
+        t.Tick += delegate
+        {
+            t.Stop(); SupportDialog d = null; foreach (Form f in Application.OpenForms) if (f is SupportDialog) d = (SupportDialog)f; if (d == null) return; shown = true;
+            foreach (Control c in new List<Control>(Cast(d.Controls))) { if (c is RoundButton) click.Invoke(c, new object[] { EventArgs.Empty }); if (c is Label && TextRenderer.MeasureText(c.Text, c.Font, new Size(c.Width, 0), TextFormatFlags.WordBreak).Height > c.Height) readable = false; }
+            using (Bitmap b = new Bitmap(d.Width, d.Height)) { d.DrawToBitmap(b, new Rectangle(0, 0, b.Width, b.Height)); b.Save(Path.Combine(dir, "support.png")); }
+            typeof(SupportDialog).GetMethod("OnKeyDown", Hidden).Invoke(d, new object[] { new KeyEventArgs(Keys.Escape) });
+        };
+        t.Start(); click.Invoke(button, new object[] { EventArgs.Empty });
+        Check("support window: both links, whole text visible", shown && readable && string.Join(" ", opened.ToArray()) == "https://ko-fi.com/blitzkneisser https://buymeacoffee.com/blitzkneisser");
+        Control update = Get<Control>("updateBtn"); int x = button.Left; Size full = form.Size; form.Size = form.MinimumSize; update.Visible = true; Pump(100); Shot("support_update"); Check("update button pushes the support button aside", button.Right <= update.Left && button.Left > 0);
+        update.Visible = false; form.Size = full; Pump(100); Check("and back", button.Left == x);
+    }
+    static List<Control> Cast(Control.ControlCollection l) { List<Control> r = new List<Control>(); foreach (Control c in l) r.Add(c); return r; }
+
     [STAThread]
     static int Main(string[] a)
     {
@@ -36,7 +58,7 @@ static class UiTest
         if (shot) { typeof(MainForm).GetField("dcs", Hidden).SetValue(form, dcs); Call("LoadAll", a[1], a[2]);
             if (dcs.Length == 0) { Call("New"); Get<TextBox>("name").Text = a[2]; MissionChips ch = Get<MissionChips>("chips"); Get<Preset>("work").Tasks = new List<int> { 31, 32 }; ch.Set(Get<Aircraft>("aircraft"), Get<Preset>("work").Tasks); foreach (string m in new string[] { "11 LAU-105", "10 LITENING", "1 ALQ-184", "3 LAU-88 - 2 x AGM-65D|LAU-117 - AGM-65D", "4 GBU-12 -", "5 Mk-82 -" }) { int sp = m.IndexOf(' '); Call("PickStation", int.Parse(m.Substring(0, sp))); foreach (string part in m.Substring(sp + 1).Split('|')) { bool there = false; foreach (Weapon q in Get<Aircraft>("aircraft").Station(Get<int>("station")).Weapons) if (q.Name.Contains(part)) there = true; if (there) { Choose(part); Call("Mount_", int.Parse(m.Substring(0, sp)) < 6 && m[0] != '1'); break; } } } Call("Save"); }
             Call("PickStation", int.Parse(a[3])); Call("Say", "", false); Shot("readme"); File.Copy(Path.Combine(dir, "readme.png"), a[4], true); form.Close(); return 0; }
-        Shot("1_start"); int start = st.OwnCount("A-10C_2");
+        Shot("1_start"); Support(); int start = st.OwnCount("A-10C_2");
 
         Open("A-10C_2"); Call("PickStation", 3); Choose("GBU-12"); Call("Mount_", true); Preset w = Get<Preset>("work"); Check("both sides mounted", w.Mounts.ContainsKey(3) && w.Mounts.ContainsKey(9) && w.Mounts[3].Clsid == w.Mounts[9].Clsid); Check("changes are noticed", Dirty); Shot("2_changed");
         Preset before = Get<Preset>("origin"); Preset other = st.For("A-10C_2").Find(delegate(Preset p) { return p != before; });

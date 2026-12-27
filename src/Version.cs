@@ -13,7 +13,7 @@ namespace LoadoutManager
 {
     public static class AppInfo
     {
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
         public const string Repo = "blitzkneisser/dcs-loadout-manager";
         public const string ManifestUrl = "https://github.com/" + Repo + "/releases/latest/download/manifest.json";
     }

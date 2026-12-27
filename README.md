@@ -72,6 +72,12 @@ click **Update**, it downloads `manifest.json` and the new version from the rele
 `build.cmd` is all you need, it uses the C# compiler that is part of Windows. Structure, tests and release steps are described in
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+## Support
+
+The app is free. **♥ Support** in the title bar shows two ways to support my work. The money pays for my AI subscriptions, which make
+it possible for me to write new tools and missions: [Ko-fi](https://ko-fi.com/blitzkneisser) or
+[Buy Me a Coffee](https://buymeacoffee.com/blitzkneisser). The app only opens the page in your browser when you click a button there.
+
 ## Credits and licence
 
 - MIT License, see [LICENSE](LICENSE).

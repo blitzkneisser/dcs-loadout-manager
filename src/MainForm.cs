@@ -67,6 +67,7 @@ namespace LoadoutManager
             undoBtn.Bounds = new Rectangle(w - 252, 11, 118, 30); saveBtn.Bounds = new Rectangle(w - 352, 11, 94, 30); updateBtn.Bounds = new Rectangle(w - 512, 11, 150, 30); updateBtn.Visible = false;
             saveBtn.Click += delegate { Save(); }; undoBtn.Click += delegate { Edit(origin, false); }; updateBtn.Click += delegate { InstallAppUpdate(); };
             foreach (Control c in new Control[] { close, max, min, autoCheck, undoBtn, saveBtn, updateBtn }) { c.Anchor = tr; header.Controls.Add(c); }
+            RoundButton supportBtn = SupportDialog.HeaderButton(this); header.Controls.Add(supportBtn); SupportDialog.Place(supportBtn, updateBtn, -352);
         }
 
         void BuildLeft()
