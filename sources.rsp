@@ -1,0 +1,18 @@
+# Sources, tables and references shared by build.cmd and the tests (paths from the root of the app)
+/r:System.Windows.Forms.dll
+/r:System.Drawing.dll
+/r:System.Web.Extensions.dll
+/resource:app.ico,app.ico
+/resource:data\aircraft.tsv,aircraft.tsv
+/resource:data\marks.tsv,marks.tsv
+/resource:data\weapon_info.tsv,weapon_info.tsv
+/resource:data\export_hook.lua,export_hook.lua
+src\Version.cs
+src\Lua.cs
+src\Updater.cs
+src\Catalog.cs
+src\Presets.cs
+src\Controls.cs
+src\Pictures.cs
+src\StationView.cs
+src\Panels.cs

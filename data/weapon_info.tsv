@@ -1,0 +1,114 @@
+# Short texts about the weapons. First matching line wins: regular expression on "name [CLSID]" (upper and lower case are the same), then
+# category, effect, guidance (starts with "Guided", "Unguided" or "-"), best use, needs. Tab separated. tests\test.cmd checks that every weapon finds a line.
+# --- training rounds, racks, things without effect
+\[<CLEAN	Other	Takes the pylon itself off the aircraft: less weight and drag, nothing can hang there.	-	Long range and speed, dogfights	-
+Smokewinder|Smoke (Generator|System|Grenade|for|Tank|-)|M10 Smoke|Oil Tank|SmokeWinder|MB339 .*Smoke|HVAR.*Smoke G|colorant	Smoke and light	Coloured smoke, no damage.	-	Formation display, or marking a spot on the ground (grenades).	None.
+Refuell?ing	Pods	Lets other aircraft refuel from this one.	-	Buddy refuelling.	Receiver with a probe.
+Fuel|Tank(?! ?-? ?Smoke)(?!.*(Oil|HEAT|smoke|Anti))|Drop Tank|\bPTB|Tip Tank|FPU-8	Fuel tanks	Extra fuel for range and time on station.	-	Long routes, loitering, ferry flights.	Adds weight and drag; most tanks can be dropped. Tanks marked empty hold no fuel.
+CATM-|TGM-|Captive|CATM	Practice	Training round. Has the seeker of the real missile but cannot be fired.	-	Practising lock and switch work without effect.	As for the real missile, no launch possible.
+BDU-45 LG|BDU-45LG|BDU-50LGB	Practice	Inert bomb with laser seeker, no explosion.	Guided: laser (semi-active)	Practising laser drops.	Laser on the target until impact, matching laser code.
+BDU-|Mk 106|Mk 76|P-50T|A/[AG] Training|IAB-500|LUU-\d+ practice	Practice	Practice bomb: no or only a small smoke charge.	Unguided	Practising bomb runs on a range.	Dive or level delivery as with real bombs.
+(M274|WTU-1|Mk 61|TP-SM|Type 25[02] | TP\b)(?!.*M151)(?!.*Mk-84)	Practice	Practice rocket, inert or with a small smoke charge.	Unguided	Practising rocket runs.	Aim with the rocket sight, close range.
+Mk-84 AIR.*TP	Practice	Inert 2000 lb training bomb with parachute.	Unguided	Practising low-level drops.	None.
+Empty|LAU-105 \[LAU-105\]|^LAU-105$|Missile Launcher Rack|Triple Ejector Rack \(TER\) \[|Dipole|IR Deflector|Sand Filter|Luggage|Travel Pod|ETHER|<CLEAN>|\[CLEAN|Remove|MXU-648	Other	Rack or part without a weapon effect.	-	Realistic look, travel, or saving weight against a loaded station.	None.
+Cargo-Bay	Other	Rifles for the cargo bay.	-	Self-defence on the ground.	None.
+# --- fuel
+# --- smoke, light, flares
+LUU-|SUU-25|SAB-|LYSB|Illumination|M257| IL\b(?!.*M151)|S-8OM|Type 259	Smoke and light	Flare on a parachute, lights up the ground for some minutes.	Unguided	Night attacks without night vision, marking an area.	Release high enough for the flare to open and drift.
+M156|M259|S-8TsM| SM\b|HVAR SMOKE|Type 254|Wht Phos	Rockets	Smoke rocket: marks the impact point, almost no damage.	Unguided	Marking targets for others (FAC), showing the wind.	Aim with the rocket sight, close range.
+# --- pods
+HARM Targeting System|HTS|ASQ-213	Pods	Finds and ranges radars for the AGM-88 HARM.	-	Hunting air defence radars (SEAD).	AGM-88 on another station.
+AAQ-13|Lantirn F-16	Pods	Navigation pod with terrain radar and infrared picture.	-	Low flying at night or in bad weather.	None.
+AAQ-14|Pavetack|AAQ-28|AAQ-33|ASQ-228|AAS-38|LITENING|Targeting Pod|AVQ-23|Pave Spike|LANTIRN T|WMD7|LANTIRN	Pods	Camera and laser for finding and marking targets from a distance.	-	Finding targets, lasing for laser-guided bombs and missiles.	Free line of sight to the target.
+ASQ-173|Spot Tracker	Pods	Finds the laser spot of others and takes strike pictures.	-	Close air support with a laser from the ground or a wingman.	Somebody else lases with the matching code.
+Mercury	Pods	Low-light TV camera for targeting at night.	-	Night attacks with laser-guided Vikhr and Kh-25ML.	Clear weather, line of sight.
+Kopyo|Fire Control Radar	Pods	Radar for finding and tracking targets.	-	Targets at night, in fog or smoke.	None.
+Fantasmagoria|Tangazh|ELINT	Pods	Finds the direction of enemy radars.	-	Guiding Kh-58 and Kh-25MP anti-radiation missiles, reconnaissance.	Active enemy radar.
+AXQ-14|AWW-13|DATA-?LINK|Data Link|APK-9|akg_dlpod	Pods	Data link that shows the missile picture and steers the weapon.	-	Man-in-the-loop weapons such as GBU-15, SLAM-ER, Walleye, Kh-59M or C-802AKG.	The matching weapon on another station.
+Recon|Reconnaissance|Shpil|Vinten|Camera	Pods	Takes pictures of the ground.	-	Reconnaissance.	Flight over or near the target.
+ALE-40|Chaff|Flare(s| |/)|SPRD-0|ASO-2|Countermeasure|\bKB\b|Eclair|BOZ	Pods	Extra chaff and flares.	-	Defence against radar missiles (chaff) and heat-seeking missiles (flares).	None.
+ECM|Jam|ALQ-|DECM|SPS-141|Sorbtsiya|Khibiny|Sky-?Shadow|KG-600|BARAX|U22|U/22|RKL609|MPS-410	Pods	Jams enemy radars and makes a lock at long range harder.	-	Flights into areas with radar-guided air defence.	Switch it on; works less at short range, where the radar burns through.
+ACMI|ASQ-T50|TCTS|AIS	Pods	Training pod that records the flight. No weapon.	-	Realistic look for air combat training.	None.
+ZELL|JATO|ZELL Booster|SPRD-99	Other	Rocket booster for the take-off.	-	Short runways, heavy loads.	Burns once at take-off, drop it afterwards.
+# --- decoys
+ADM-?_?141|TALD	Air-to-ground missiles	Glide decoy that looks like an aircraft on radar, no warhead.	Guided: autopilot (straight glide)	Making air defences switch on and waste missiles, best before a HARM attack.	Release high and towards the air defence.
+# --- anti-radiation
+AGM-88|High Speed Anti-Radiation	Air-to-ground missiles	Fast missile with fragmentation warhead that destroys radars.	Guided: homes on radar emissions	SAM and AAA radars (SEAD).	The radar must be switched on; the HTS pod or the missile seeker finds it.
+AGM-45|Shrike	Air-to-ground missiles	Older anti-radar missile, small fragmentation warhead.	Guided: homes on radar emissions	Radars of older air defences.	Radar switched on until impact, seeker head that fits its frequency band.
+AGM-122|Sidearm	Air-to-ground missiles	Light anti-radar missile based on the Sidewinder.	Guided: homes on radar emissions	Short-range radars such as those of mobile AAA.	Radar switched on until impact, short range.
+AGM-78	Air-to-ground missiles	Large anti-radar missile with long range.	Guided: homes on radar emissions	SAM radars (SEAD).	Radar switched on until impact.
+ALARM	Air-to-ground missiles	Anti-radar missile, small warhead.	Guided: homes on radar emissions	SAM radars (SEAD).	Radar switched on.
+LD-10	Air-to-ground missiles	Anti-radar missile based on the SD-10.	Guided: homes on radar emissions	SAM radars (SEAD).	Radar switched on, frequency range set.
+Kh-25MP|Kh-31P|Kh-58|Kh-28	Air-to-ground missiles	Anti-radar missile with fragmentation warhead.	Guided: homes on radar emissions	SAM radars (SEAD).	Radar switched on; most aircraft need the ELINT pod (Fantasmagoria or Tangazh).
+# --- Maverick family
+AGM-65[AB]|Maverick [AB]\b|Rb-75|RB75	Air-to-ground missiles	Missile with shaped charge (about 57 kg), kills any tank.	Guided: TV contrast, fire and forget	Tanks, vehicles and bunkers in daylight.	Daylight and a clear contrast, lock before launch, range a few km.
+AGM-65D|Maverick D\b|AGM_65D	Air-to-ground missiles	Missile with shaped charge (about 57 kg), kills any tank.	Guided: infrared picture, fire and forget	Tanks, vehicles, AAA and SAM launchers, day and night.	Lock before launch, target clearly warmer or colder than its surroundings.
+AGM-65[FG]|Maverick [FG]\b|AGM_65G	Air-to-ground missiles	Missile with heavy 136 kg blast warhead.	Guided: infrared picture, fire and forget	Bunkers, ships, buildings, day and night.	Lock before launch, target clearly warmer or colder than its surroundings.
+AGM-65H|Maverick H\b|AGM_65H	Air-to-ground missiles	Missile with shaped charge (about 57 kg), kills any tank.	Guided: TV (CCD) contrast, fire and forget	Tanks, vehicles, AAA and SAM launchers by day.	Lock before launch, enough light and contrast.
+AGM-65K|Maverick K\b|AGM_65K	Air-to-ground missiles	Missile with heavy 136 kg blast warhead.	Guided: TV (CCD) contrast, fire and forget	Bunkers, ships, buildings by day.	Lock before launch, enough light and contrast.
+SPIKE	Air-to-ground missiles	Anti-tank missile with tandem shaped charge.	Guided: infrared or TV picture	Tanks, armour and bunkers.	Lock on the target, clear view.
+AGM-65[EL]|Maverick [EL]|AGM_65L	Air-to-ground missiles	Missile with heavy 136 kg blast warhead.	Guided: laser (semi-active)	Bunkers, buildings, moving vehicles, targets close to own troops.	Laser on the target until impact, from the own pod or from others, matching code.
+# --- anti-tank missiles
+AGM-114K.*AGM-114L|AGM-114L.*AGM-114K|KLmix	Air-to-ground missiles	Mix of laser (K) and radar (L) Hellfires, tandem shaped charge.	Guided: laser (K), radar (L, fire and forget)	Tanks and armour, single targets (K) or many at once (L).	K: laser until impact. L: target found by the fire control radar or handed over by the TADS.
+AGM-114L	Air-to-ground missiles	Anti-tank missile with tandem shaped charge.	Guided: millimetre-wave radar, fire and forget	Tanks and armour, several at once, also through smoke and fog.	Target from the fire control radar (FCR) or the TADS.
+AGM-?114|Hellfire|AKD-10|HJ-12	Air-to-ground missiles	Anti-tank missile with tandem shaped charge.	Guided: laser (semi-active); HJ-12: infrared picture	Tanks, armour, bunkers, up to about 8 km.	Laser on the target until impact, matching code (not for the HJ-12).
+9M120F|Ataka 9M120F	Air-to-ground missiles	Missile with blast warhead.	Guided: radio command, gunner keeps the sight on the target	Infantry, buildings, light vehicles.	Sight on the target until impact.
+9M220	Air-to-air missiles	Ataka version with proximity fuze and rods.	Guided: radio command, gunner keeps the sight on the target	Helicopters and slow aircraft.	Sight on the target until impact.
+9M114|9M120|Ataka|Shturm|Vikhr|9M127|9K113	Air-to-ground missiles	Anti-tank missile with shaped charge.	Guided: radio command or laser beam, gunner keeps the sight on the target	Tanks and armour, slow helicopters.	Sight on the target until impact.
+BGM-71|TOW|HOT-?3|HOT\b	Air-to-ground missiles	Wire-guided anti-tank missile with shaped charge.	Guided: by wire, gunner keeps the sight on the target	Tanks and armour up to about 4 km.	Sight on the target until impact, steady flight.
+# --- stand-off, cruise and anti-ship missiles
+AGM-84E|AGM-84H|SLAM	Air-to-ground missiles	Stand-off missile with heavy penetrating warhead.	Guided: GPS/inertial, then TV or infrared picture	Fixed, valuable targets and ships from far away.	Target coordinates; data link pod AWW-13 to steer in the last phase.
+AGM-119|Penguin|C-701	Air-to-ground missiles	Light anti-ship missile.	Guided: infrared or TV picture	Patrol boats and small ships.	Clear view of the target, lock or bearing before launch.
+AGM-84|Harpoon|Rb-?(04|15)|RB-(04|15)|Kh-35|Kh-31A|Kh-22|C-802AK\b|YJ-|ASM-N-2|Sea Eagle|Kormoran|Kh-41|C802AK	Air-to-ground missiles	Anti-ship missile with heavy warhead, flies low over the sea or very fast.	Guided: autopilot, then own radar	Ships.	Radar contact or position of the ship; fire several against defended ships.
+AGM-86|Kh-65|Kh-101|Kh-555|KD-20|KD-63	Air-to-ground missiles	Cruise missile with heavy warhead and very long range.	Guided: inertial/satellite and terrain, KD-63 with TV at the end	Fixed, valuable targets deep behind the front.	Target coordinates, carried by bombers.
+AGM-154A|JSOW CEB|GB-6(?!-HE)|JSOW Anti	Cluster bombs	Glide bomb with bomblets, long range.	Guided: GPS/inertial	Parked aircraft, soft vehicles, air defence sites (GB-6-SFW: armour).	Target coordinates; release high for range.
+AGM-154|JSOW|GB-6-HE	Guided bombs	Glide bomb with penetrating or blast warhead, long range.	Guided: GPS/inertial, AGM-154C also infrared at the end	Bunkers, buildings and other fixed targets from outside short-range air defence.	Target coordinates; release high for range.
+AGM-12|Bullpup|Rb-05|Kh-23|Kh-66	Air-to-ground missiles	Older missile with blast warhead.	Guided: by hand (radio) or radar beam (Kh-66)	Single buildings, bridges, ships and vehicles.	Pilot steers it until impact, keep missile and target in line.
+Walleye|AGM-62|Guided Weapon Mk|GBU-8|HOBOS|GBU-15|AGM-130|KAB-\d+Kr	Guided bombs	Heavy bomb with a TV seeker.	Guided: TV contrast	Bridges, buildings, bunkers, ships in daylight.	Daylight and a clear contrast, lock before release.
+Kh-25ML|Kh-29L|S-25L	Air-to-ground missiles	Missile with heavy blast or penetrating warhead.	Guided: laser (semi-active)	Kh-29L: bunkers, bridges, ships. Kh-25ML, S-25L: vehicles, small buildings.	Laser on the target until impact.
+Kh-25MR	Air-to-ground missiles	Missile with blast warhead.	Guided: radio command by the pilot	Single buildings and vehicles.	Pilot steers it until impact.
+Kh-29T	Air-to-ground missiles	Missile with 317 kg penetrating warhead.	Guided: TV contrast, fire and forget	Bunkers, bridges, ships by day.	Daylight and contrast, lock before launch.
+Kh-59	Air-to-ground missiles	Stand-off missile with heavy warhead.	Guided: inertial, then TV over data link	Valuable fixed targets from far away.	Data link pod APK-9.
+CM-?802AKG|CM-400AKG	Air-to-ground missiles	Stand-off missile with heavy warhead.	Guided: inertial/satellite, then TV over data link	Buildings and ships from far away.	Data link pod, steer it at the end.
+# --- laser guided rockets
+APKWS|Laser Guided R|BRM-1|AGR-20	Guided rockets	70 to 90 mm rocket that hits within about a metre, small warhead.	Guided: laser (semi-active)	Light vehicles, trucks, AAA, targets close to own troops. M282 also light armour.	Laser on the target until impact, matching code.
+# --- guided bombs
+GBU-24E|GBU-54	Guided bombs	Bomb with laser and GPS guidance (GBU-54: 500 lb, GBU-24E: 2000 lb penetrator).	Guided: GPS/inertial and laser	Fixed targets by coordinates, moving vehicles by laser.	Coordinates, or laser on the target until impact with matching code.
+GBU-31\(V\)[34]|GBU-31V[34]	Guided bombs	2000 lb bomb that penetrates concrete.	Guided: GPS/inertial	Bunkers, shelters, runways.	Target coordinates; laser and good weather not needed.
+GBU-3[128]|JDAM|KAB-500S|LS-6|GBU31	Guided bombs	500 to 2000 lb bomb with great accuracy.	Guided: GPS or satellite/inertial	Fixed targets: buildings, parked vehicles, air defence sites, in any weather.	Target coordinates from pod, map point or mission; not for moving targets.
+GBU-2[478]|KAB-1500LG|GBU-28	Guided bombs	Heavy bomb that penetrates concrete.	Guided: laser (semi-active)	Bunkers, shelters, bridges.	Laser on the target until impact, matching code.
+GBU-|BOLT-117|KAB-|Laser Guided Bomb|AGM-123	Guided bombs	500 to 3300 lb blast bomb with great accuracy.	Guided: laser (semi-active)	Armour, buildings, bridges, slow vehicles.	Laser on the target until impact, from the own pod or from others, matching code.
+# --- cluster
+CBU-105	Cluster bombs	10 submunitions with 40 seeking warheads against armour, corrects for wind.	Guided: inertial with wind correction, each warhead with infrared sensor	Groups of tanks and vehicles, one bomb can kill several.	Target coordinates; release from medium or high altitude.
+CBU-103|WCMD	Cluster bombs	202 bomblets against soft targets and light armour, corrects for wind.	Guided: inertial with wind correction	Groups of vehicles, AAA and infantry.	Target coordinates; release from medium or high altitude.
+CBU-97|SFW	Cluster bombs	10 submunitions with 40 seeking warheads against armour.	Unguided bomb; each warhead has an infrared sensor	Groups of tanks and vehicles, also moving ones.	Right opening height, not too low.
+CBU-87|CEM Cluster	Cluster bombs	202 bomblets with shaped charge and fragments over a large area.	Unguided	Groups of soft vehicles, light armour, AAA, infantry.	Right opening height; not close to own troops.
+BK-90|DWS39	Cluster bombs	Glide dispenser that scatters bomblets while flying over the target.	Guided: inertial autopilot	MJ1: parked aircraft, soft vehicles, infantry. MJ2: armour.	Waypoint on the target, low and fast release.
+Mk-?20|Rockeye|CBU-99|BLG-66|Belouga|HEAT Bomblets|PTAB	Cluster bombs	Bomblets with shaped charge against armour from above.	Unguided	Groups of tanks and other vehicles.	Right opening height, not too low.
+CBU-|BLU-[34]|BLU-18|BLU-49|AO-|OAB-|SD-10A, |SD-2|BL-?755|ShOAB|RBK|KMGU|ZAB|Bomblets|HE submunitions|Dispenser \(CBU\)|submunitions|tubes of	Cluster bombs	Many small bomblets, mostly fragments, over a large area.	Unguided	Infantry, soft vehicles, AAA, parked aircraft. BL-755 also light armour.	Fly over the target at the right height; not close to own troops.
+# --- special bombs
+Durandal|BLU-107|BLU_107|BAP-?100|BetAB|TYPE-200A	Bombs	Bomb with parachute or rocket booster that breaks concrete.	Unguided	Runways, taxiways, shelters.	Level flight along the runway; low release possible for the braked types.
+ODAB	Bombs	Fuel-air bomb with a very strong blast wave.	Unguided	Infantry, positions, soft vehicles, buildings.	Level flight or shallow dive.
+Napalm|BIN-200|Mk-77|Incendiary	Bombs	Fire over a long strip.	Unguided	Infantry, soft vehicles, positions.	Low and level release.
+RN-2[48]|nuclear	Bombs	Nuclear bomb, destroys everything in a wide area.	Unguided	Large area targets.	Special arming panel; leave at once at high speed.
+Torpedo(?! Tank)|LTF|YU-6|Mark 46|G7A_T1	Other	Torpedo that runs under water.	Unguided, runs straight	Ships.	Low, slow and level release over water, aim ahead of the ship.
+Beer Bomb	Other	Beer barrels under the wing. No explosion.	Unguided	Thirsty troops.	Gentle landing.
+SC 50|SD 250|SD 500|SC 250|SC 500|SB M/71|AN-M|FAB-|OFAB|SAMP|BR-?_?\d|Mk-?8[1-4]|M117|GP|Mk 84|250-[23]|\bMC\b|S\.A\.P\.|BAT-120|OFAB	Bombs	Blast and fragments; the heavier the bomb, the larger the area. AIR, Snakeye, HD: braked, for low drops.	Unguided	Buildings, vehicles, positions, artillery. Tanks only with a very close hit.	Accurate aiming (CCIP or CCRP where fitted); keep the safe height for fragments, low only with braked types.
+# --- air to air
+R4M|Werfer-Granate	Rockets	Rockets against bombers, also usable on ground targets.	Unguided	Bomber formations.	Close range, aim ahead of the target.
+AIM-120|AMRAAM|AIM-54|Phoenix|R-77|MICA RF|SD-10A? ?AAM|SD-10A AAM|Active Radar AAM|PL-12	Air-to-air missiles	Long-range missile with blast-fragmentation warhead.	Guided: inertial with data link, then own radar (active)	Aircraft beyond visual range; AIM-54: bombers and large formations far away.	Radar lock or track until the missile radar takes over, then turn away.
+AIM-7|Sparrow|R-27[ER]?R|R-27ER|R-24R|R-40R|R-33|R530F EM|Super 530|S530|APU-13U-2 with R-3R|R-3R|Semi-Act(?!.*Laser)|Semi Active	Air-to-air missiles	Medium to long-range missile with large warhead.	Guided: semi-active radar	Aircraft beyond visual range, also from the front.	Own radar must keep the lock until impact.
+RS-2US|beam-rider|K-5	Air-to-air missiles	Early missile for short range.	Guided: rides the radar beam of the aircraft	Bombers and other targets that do not manoeuvre.	Radar beam on the target until impact.
+R-27[ER]?T|R-27ET|R-24T|R-40T	Air-to-air missiles	Medium-range missile with large warhead.	Guided: infrared, fire and forget	Aircraft without radar warning for them, best from behind.	Seeker lock before launch; flares and clouds disturb it.
+AIM-9X|AIM-9[LM]|R-73|Magic (2|II)\b|R550 Magic 2|MICA IR|PL-5|PL-8|RB-74|R-60M|AIM-9P[45]|AIM-9JULI|AIM-9P5	Air-to-air missiles	Agile short-range missile, all-aspect.	Guided: infrared, fire and forget	Dogfight, helicopters, self-defence.	Seeker tone before launch; flares and sun disturb it. Helmet sight helps where fitted (AIM-9X, R-73).
+Stinger|FIM-92|Igla|9M39|Mistral|TY-90	Air-to-air missiles	Light short-range missile for helicopters, small warhead.	Guided: infrared, fire and forget	Helicopters, drones, slow aircraft, self-defence.	Seeker lock before launch; flares disturb it.
+AIM-9|Sidewinder|R-3S|R-13M|K-13|R-60|Magic (1|I)\b|RB-24|R530F IR|AAM, IR|IR AAM|AA-2|GAR-8	Air-to-air missiles	Short-range missile of an older generation.	Guided: infrared, fire and forget	Aircraft from behind; early types only against targets that do not turn hard.	Seeker tone before launch, behind the target; flares and sun disturb it.
+# --- rockets
+HEAT/Frag|S-8KOM|S-5K|Type 253|ARF-8.*API|M282|MPP|S-24A|S-5KP|S-8OFP|Mk ?5\b|HEAT|MK5	Rockets	Rocket with shaped charge, effective against light armour with a direct hit.	Unguided	Light armour and vehicles, groups of targets with a salvo.	Aim with the rocket sight, short range (1 to 2 km), salvo.
+S-13|S-24|S-25|Zuni|Tiny Tim|S-25-OFM|HVAR|RP-3|M8 UnGd|LAU-10|ARAK	Rockets	Heavy rocket with large warhead; one or few hits are enough.	Unguided	Buildings, bunkers, ships, vehicles, AAA positions.	Aim with the rocket sight, dive attack, keep distance to the blast.
+UnGd Rkt|Hydra|FFAR|M151|M229|M261|LAU-(3|61|68|131)|SNEB|S-5M?\b|S-5|UB-\d|B-8|RS-82|XM158|XM159|S-8|Type 155|LAU3|LAU61|LAU68|ARF-8|Rocket|rocket	Rockets	Salvo of small rockets with blast and fragments.	Unguided	Infantry, trucks, AAA, light vehicles in an area. Mixed pods also carry smoke or light rockets.	Aim with the rocket sight, short range (1 to 2 km), salvo.
+# --- guns
+AP-30|Grenade Launcher	Guns	Automatic grenade launcher, small blast.	Unguided	Infantry, soft vehicles in an area.	Close range, arcing shots.
+AN/M3|AN-M3|HMP400|M3P|M3M|Kord|GUV-8700 w 1x12|Brauning|Browning	Guns	Heavy machine gun, 12.7 mm (some pods with extra 7.62 mm guns).	Unguided	Infantry, trucks, thin armour, helicopters.	Close range; door guns need a gunner or the seat.
+GAU|GPU-5|GSh|Gsh|UPK|DEFA|ADEN|AKAN|SUU-23|SUU_23|GIAT|M621|CC420|SPPU|M39|Gunpod w|GUNPOD|gun ?pod|M61|23mm|30mm|20mm	Guns	Automatic cannon, 20 to 30 mm.	Unguided	Light armour, vehicles, helicopters. 30 mm AP and GAU-12 AP also heavier armour from the side or above.	Aim with the gunsight, close range, limited ammunition.
+Mini-?Gun|M134|M60|M240|PK-3|PKT|7\.62|\bMG\b|MMG|M16	Guns	Machine gun, 7.62 mm; the M134 fires very fast.	Unguided	Infantry, trucks, soft targets.	Close range; door guns need a gunner or the seat.
