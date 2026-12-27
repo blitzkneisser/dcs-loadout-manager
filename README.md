@@ -39,11 +39,15 @@ If there are unsaved changes, the program asks before you go to another preset o
 
 Keys: Ctrl+S save, Ctrl+N new, Ctrl+D duplicate, Del empty the station, left and right arrow next station, F5 read the files again.
 
-### Every weapon on every station
+### Unlocking weapons
 
-The switch **Allow every weapon on every station** turns the lock off, **at your own risk**. Such weapons may look wrong,
-not work, or crash the mission. The Mission Editor accepts them. **The ground crew leaves them out**: DCS checks every
-station again when rearming. Servers can refuse them.
+Two switches turn the lock off, **at your own risk**. Only one is on at a time:
+
+- **All weapons of this aircraft on every station**: everything that fits anywhere on the aircraft can go on each of its stations.
+- **YOLO mode: every weapon in the game**: every weapon on every station of every aircraft.
+
+Such weapons may look wrong, not work, or crash the mission. The Mission Editor accepts them. **The ground crew leaves them out**:
+DCS checks every station again when rearming. Servers can refuse them.
 
 ### Good to know
 

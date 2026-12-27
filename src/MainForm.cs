@@ -24,7 +24,7 @@ namespace LoadoutManager
         readonly ItemList presets = new ItemList(); readonly RoundButton newBtn = new RoundButton("New", false), copyBtn = new RoundButton("Duplicate", false), delBtn = new RoundButton("Delete", false);
         readonly Label nameLabel = new Label(), missionLabel = new Label(), sumLabel = new Label(), stationLabel = new Label(), riskLabel = new Label(), status = new Label(); readonly TextBox name = new TextBox(), search = new TextBox();
         readonly MissionChips chips = new MissionChips(); readonly StationView view = new StationView(); readonly ItemList weapons = new ItemList(); readonly InfoPanel info = new InfoPanel();
-        readonly MiniToggle risk = new MiniToggle("Allow every weapon on every station"); readonly RoundButton mountBtn = new RoundButton("Mount", true), bothBtn = new RoundButton("Both sides", false), clearBtn = new RoundButton("Empty", false);
+        readonly MiniToggle risk = new MiniToggle("All weapons of this aircraft on every station"), yolo = new MiniToggle("YOLO mode: every weapon in the game"); readonly RoundButton mountBtn = new RoundButton("Mount", true), bothBtn = new RoundButton("Both sides", false), clearBtn = new RoundButton("Empty", false);
         readonly RoundButton dataBtn = new RoundButton("Read data from DCS...", false), backupBtn = new RoundButton("Backups", false), folderBtn = new RoundButton("Folders...", false);
 
         public MainForm()
@@ -100,9 +100,9 @@ namespace LoadoutManager
             search.KeyDown += delegate(object s, KeyEventArgs e) { if (e.KeyCode == Keys.Escape) { search.Text = ""; e.SuppressKeyPress = true; } else if (e.KeyCode == Keys.Down) { weapons.Focus(); weapons.Step(1); e.SuppressKeyPress = true; } };
             listBox.Padding = new Padding(3, 6, 3, 6); listBox.Fill = Theme.Back; weapons.BackColor = Theme.Back; weapons.Dock = DockStyle.Fill; listBox.Controls.Add(weapons); weapons.Picked += delegate { choice = weapons.Selected as Weapon; ShowInfo(); }; weapons.Opened += delegate { choice = weapons.Selected as Weapon; Mount_(false); };
             infoBox.Fill = Theme.Card; info.BackColor = Theme.Card; info.Dock = DockStyle.Fill; infoBox.Padding = new Padding(4, 5, 4, 5); infoBox.Controls.Add(info);
-            risk.BackColor = Theme.Panel; risk.Changed += delegate { Risk(); }; riskLabel.AutoSize = false; riskLabel.UseMnemonic = false; riskLabel.BackColor = Theme.Panel; riskLabel.Font = new Font("Segoe UI", 8f);
+            risk.BackColor = Theme.Panel; risk.Changed += delegate { Risk(risk); }; yolo.BackColor = Theme.Panel; yolo.Changed += delegate { Risk(yolo); }; riskLabel.AutoSize = false; riskLabel.UseMnemonic = false; riskLabel.BackColor = Theme.Panel; riskLabel.Font = new Font("Segoe UI", 8f);
             mountBtn.Click += delegate { Mount_(false); }; bothBtn.Click += delegate { Mount_(true); }; clearBtn.Click += delegate { Clear(); };
-            right.Controls.AddRange(new Control[] { stationLabel, searchPanel, listBox, infoBox, risk, riskLabel, mountBtn, bothBtn, clearBtn }); RiskText();
+            right.Controls.AddRange(new Control[] { stationLabel, searchPanel, listBox, infoBox, risk, yolo, riskLabel, mountBtn, bothBtn, clearBtn }); RiskText();
         }
 
         void BuildFoot()
@@ -121,8 +121,8 @@ namespace LoadoutManager
             int mw = middle.Width - 28; nameLabel.Bounds = new Rectangle(14, 10, mw, 15); namePanel.Bounds = new Rectangle(14, 27, Math.Min(mw, 520), 34); missionLabel.Bounds = new Rectangle(14, 70, mw, 15); chips.Bounds = new Rectangle(14, 88, mw, 30); chips.Height = chips.NeededHeight; int y = chips.Bottom + 8;
             sumLabel.Bounds = new Rectangle(14, middle.Height - 34, mw, 26); view.Bounds = new Rectangle(10, y, middle.Width - 20, Math.Max(80, middle.Height - 38 - y));
             int rh = right.Height, rw = RightW - 24, ih = Math.Max(150, Math.Min(270, rh * 36 / 100)), yb = rh - 44; stationLabel.Bounds = new Rectangle(12, 10, rw, 22); searchPanel.Bounds = new Rectangle(12, 38, rw, 30);
-            mountBtn.Bounds = new Rectangle(12, yb, 130, 34); bothBtn.Bounds = new Rectangle(150, yb, 118, 34); clearBtn.Bounds = new Rectangle(276, yb, RightW - 288, 34); riskLabel.Bounds = new Rectangle(14, yb - 52, rw - 4, 48); risk.Location = new Point(12, yb - 74);
-            infoBox.Bounds = new Rectangle(12, yb - 82 - ih, rw, ih); listBox.Bounds = new Rectangle(12, 76, rw, infoBox.Top - 8 - 76);
+            mountBtn.Bounds = new Rectangle(12, yb, 130, 34); bothBtn.Bounds = new Rectangle(150, yb, 118, 34); clearBtn.Bounds = new Rectangle(276, yb, RightW - 288, 34); riskLabel.Bounds = new Rectangle(14, yb - 52, rw - 4, 48); yolo.Location = new Point(12, yb - 74); risk.Location = new Point(12, yb - 96);
+            infoBox.Bounds = new Rectangle(12, yb - 104 - ih, rw, ih); listBox.Bounds = new Rectangle(12, 76, rw, infoBox.Top - 8 - 76);
             int fx = foot.Width - 8; foreach (RoundButton q in new RoundButton[] { folderBtn, backupBtn, dataBtn }) { int qw = TextRenderer.MeasureText(q.Text, q.Font).Width + 26; fx -= qw; q.Bounds = new Rectangle(fx, 6, qw, 28); fx -= 6; } status.Bounds = new Rectangle(12, 6, Math.Max(10, fx - 16), 28);
             header.SubRight = header.Width - (updateBtn.Visible ? 530 : 370); header.Invalidate();
         }
@@ -278,7 +278,7 @@ namespace LoadoutManager
 
         void ShowSum()
         {
-            double kg = 0; int bad = 0; string missing = ""; foreach (KeyValuePair<int, Mount> m in work.Mounts) { kg += catalog.Find(m.Value.Clsid).Kg; Station s = aircraft.Station(m.Key); if (aircraft.Known && (s == null || !s.Allows(m.Value.Clsid))) bad++; if (missing.Length == 0 && s != null && !risk.On) missing = RuleProblem(s, m.Value.Clsid); }
+            double kg = 0; int bad = 0; string missing = ""; foreach (KeyValuePair<int, Mount> m in work.Mounts) { kg += catalog.Find(m.Value.Clsid).Kg; Station s = aircraft.Station(m.Key); if (aircraft.Known && (s == null || !s.Allows(m.Value.Clsid))) bad++; if (missing.Length == 0 && s != null && !Unlocked) missing = RuleProblem(s, m.Value.Clsid); }
             sumLabel.Text = "Payload " + (kg > 0 ? InfoPanel.KgText(kg) : "0 kg") + "  ·  " + work.Mounts.Count + " of " + aircraft.Stations.Count + " stations" + (bad > 0 ? "  ·  " + bad + (bad == 1 ? " weapon is" : " weapons are") + " not allowed there (red): the ground crew leaves " + (bad == 1 ? "it" : "them") + " out" : missing.Length > 0 ? "  ·  " + missing : ""); sumLabel.ForeColor = bad > 0 || missing.Length > 0 ? Theme.Bad : Theme.Dim;
         }
 
@@ -293,7 +293,7 @@ namespace LoadoutManager
         void PickStation(int n)
         {
             station = n; view.Selected = n; Station s = aircraft.Station(n), o = s == null ? null : aircraft.Opposite(s); Mount m; stationLabel.Text = s == null ? "No station" : "Station " + s.Title + (o == null ? "" : "  (other side: " + o.Title + ")");
-            if (work.Mounts.TryGetValue(n, out m)) choice = catalog.Find(m.Clsid); else if (choice != null && s != null && !s.Allows(choice.Clsid) && !risk.On) choice = null; FillWeapons(); weapons.Select(choice, true); ShowInfo(); view.Invalidate();
+            if (work.Mounts.TryGetValue(n, out m)) choice = catalog.Find(m.Clsid); else if (choice != null && s != null && !May(s, choice.Clsid)) choice = null; FillWeapons(); weapons.Select(choice, true); ShowInfo(); view.Invalidate();
         }
 
         void FillWeapons()
@@ -301,13 +301,13 @@ namespace LoadoutManager
             Station s = aircraft.Station(station); List<ListItem> l = new List<ListItem>(); string[] q = search.Text.Trim().ToLowerInvariant().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); Mount m; work.Mounts.TryGetValue(station, out m);
             if (s != null)
             {
-                List<Weapon> all = new List<Weapon>(risk.On ? (IEnumerable<Weapon>)catalog.Weapons.Values : s.Weapons); if (m != null && !s.Allows(m.Clsid) && !risk.On) all.Insert(0, catalog.Find(m.Clsid));
+                List<Weapon> all = yolo.On ? new List<Weapon>(catalog.Weapons.Values) : risk.On ? OfAircraft() : new List<Weapon>(s.Weapons); if (m != null && !May(s, m.Clsid)) all.Insert(0, catalog.Find(m.Clsid));
                 foreach (string cat in Catalog.Categories)
                 {
                     ListItem head = new ListItem(); head.Header = cat.ToUpperInvariant(); int at = l.Count; List<ListItem> part = new List<ListItem>();
                     foreach (Weapon w in all)
                     {
-                        if (w.Info.Category != cat) continue; bool ok = s.Allows(w.Clsid); if (!risk.On && s.Obsolete.Contains(w.Clsid) && (m == null || m.Clsid != w.Clsid)) continue;
+                        if (w.Info.Category != cat) continue; bool ok = s.Allows(w.Clsid); if (!Unlocked && s.Obsolete.Contains(w.Clsid) && (m == null || m.Clsid != w.Clsid)) continue;
                         if (q.Length > 0) { string t = (w.Name + " " + w.Info.Category + " " + w.Info.Guidance + " " + w.Info.Best + " " + w.Info.Effect).ToLowerInvariant(); if (!Array.TrueForAll(q, delegate(string k) { return t.Contains(k); })) continue; }
                         ListItem i = new ListItem(); i.Title = w.Name; i.Value = w; string gd = w.Info.Guidance; int cut = gd.IndexOfAny(new char[] { ',', ';', '(' }); if (cut > 0) gd = gd.Substring(0, cut).Trim(); i.Sub = (gd == "-" ? w.Info.Category : gd) + (w.Kg > 0 ? "  ·  " + w.Kg.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture) + " kg" : "");
                         if (!ok && aircraft.Known) { i.Dot = Theme.Bad; i.Sub = "not allowed here  ·  " + i.Sub; } if (m != null && m.Clsid == w.Clsid) i.Tag = "MOUNTED"; part.Add(i); head.Children++;
@@ -326,20 +326,20 @@ namespace LoadoutManager
                 bool here = m != null && m.Clsid == choice.Clsid; if (aircraft.Known && !s.Allows(choice.Clsid)) { note = (here ? "Mounted, but not" : "Not") + " allowed on station " + s.Title + "."; bad = true; }
                 else if (here) note = "Mounted on station " + s.Title + "." + (Preset.HasSettings(m) ? " Its fuze or laser settings stay as saved in DCS." : ""); string r = RuleProblem(s, choice.Clsid); if (!bad && here && r.Length > 0) { note = r + "."; bad = true; }
             }
-            info.Show_(choice, note, bad); bool may = choice != null && s != null && (risk.On || s.Allows(choice.Clsid)); mountBtn.Enabled = may && (m == null || m.Clsid != choice.Clsid); Weapon w2 = may && o != null ? catalog.Mirror(choice, o, risk.On) : null; bothBtn.Enabled = w2 != null; clearBtn.Enabled = m != null;
+            info.Show_(choice, note, bad); bool may = choice != null && s != null && May(s, choice.Clsid); mountBtn.Enabled = may && (m == null || m.Clsid != choice.Clsid); Weapon w2 = may && o != null ? catalog.Mirror(choice, o, May(o, choice.Clsid)) : null; bothBtn.Enabled = w2 != null; clearBtn.Enabled = m != null;
         }
 
         // Mounts the chosen weapon; both = also on the opposite station. What the weapon needs on other stations comes along, what it rules out goes.
         void Mount_(bool both)
         {
-            Station s = aircraft.Station(station); if (s == null || choice == null || !(risk.On || s.Allows(choice.Clsid))) return; List<string> notes = new List<string>(); Put(s, choice, null, notes, 0);
-            if (both) { Station o = aircraft.Opposite(s); Weapon w = o == null ? null : catalog.Mirror(choice, o, risk.On); if (w != null) Put(o, w, work.Mounts[s.Number].Clsid == w.Clsid ? work.Mounts[s.Number].Raw : null, notes, 0); }
+            Station s = aircraft.Station(station); if (s == null || choice == null || !May(s, choice.Clsid)) return; List<string> notes = new List<string>(); Put(s, choice, null, notes, 0);
+            if (both) { Station o = aircraft.Opposite(s); Weapon w = o == null ? null : catalog.Mirror(choice, o, May(o, choice.Clsid)); if (w != null) Put(o, w, work.Mounts[s.Number].Clsid == w.Clsid ? work.Mounts[s.Number].Raw : null, notes, 0); }
             Changed_(true); if (notes.Count > 0) Say(string.Join(" ", notes.ToArray()), true); else DefaultStatus();
         }
         void Put(Station s, Weapon w, LuaTable raw, List<string> notes, int depth)
         {
             Mount old; if (work.Mounts.TryGetValue(s.Number, out old) && old.Clsid == w.Clsid && raw == null) raw = old.Raw;        // the same weapon keeps its settings
-            work.Mounts[s.Number] = new Mount(w.Clsid, raw); if (risk.On || depth > 3) return;
+            work.Mounts[s.Number] = new Mount(w.Clsid, raw); if (Unlocked || depth > 3) return;
             foreach (Rule r in s.Rules)
             {
                 if (r.Weapon.Clsid != w.Clsid || r.Required == Fits(r)) continue; Station o = aircraft.Station(r.Other); if (o == null) continue;
@@ -350,12 +350,22 @@ namespace LoadoutManager
         }
         void Clear() { if (work == null || !work.Mounts.Remove(station)) return; Changed_(true); }
 
-        void Risk()
+        // The two switches: all weapons of this aircraft on all of its stations, or everything in the game (YOLO). One at a time, the second includes the first.
+        bool Unlocked { get { return risk.On || yolo.On; } }
+        bool May(Station s, string clsid) { return yolo.On || s.Allows(clsid) || (risk.On && aircraft.Stations.Exists(delegate(Station q) { return q.Allows(clsid); })); }
+        List<Weapon> OfAircraft() { List<Weapon> l = new List<Weapon>(); HashSet<string> seen = new HashSet<string>(); foreach (Station s in aircraft.Stations) foreach (Weapon w in s.Weapons) if (seen.Add(w.Clsid)) l.Add(w); return l; }
+
+        void Risk(MiniToggle t)
         {
-            if (risk.On && ask("At your own risk", "All weapons can now be put on every station, also combinations that do not exist.\n\nSuch a loadout may look wrong, not fire, fall through the aircraft or crash the mission. The Mission Editor accepts it, but the ground crew leaves out weapons that are not allowed on a station, and servers can refuse it.", new string[] { "Allow everything", "Cancel" }) != 0) risk.On = false;
-            RiskText(); if (!risk.On && choice != null) { Station s = aircraft.Station(station); if (s != null && !s.Allows(choice.Clsid)) choice = null; } FillWeapons(); weapons.Select(choice, true); ShowInfo(); ShowSum();
+            const string Warning = "\n\nSuch a loadout may look wrong, not fire, fall through the aircraft or crash the mission. The Mission Editor accepts it, but the ground crew leaves out weapons that are not allowed on a station, and servers can refuse it.";
+            if (t.On)
+            {
+                MiniToggle other = t == risk ? yolo : risk; bool less = t == risk && yolo.On;                 // from YOLO back to the weapons of the aircraft needs no question
+                if (!less && ask(t == yolo ? "YOLO mode, at your own risk" : "At your own risk", (t == yolo ? "Every weapon in the game can now be put on every station, also weapons this aircraft has never carried." : "All weapons that fit anywhere on this aircraft can now be put on every one of its stations.") + Warning, new string[] { t == yolo ? "YOLO" : "Allow them", "Cancel" }) != 0) t.On = false; else other.On = false;
+            }
+            RiskText(); if (choice != null) { Station s = aircraft.Station(station); if (s != null && !May(s, choice.Clsid)) choice = null; } FillWeapons(); weapons.Select(choice, true); ShowInfo(); ShowSum();
         }
-        void RiskText() { riskLabel.Text = risk.On ? "AT YOUR OWN RISK. The lock is off: weapons may not work or look wrong. Works through the Mission Editor only, the ground crew leaves such weapons out." : "Off: only weapons that DCS allows on this station are shown.\nOn: at your own risk, everything goes everywhere."; riskLabel.ForeColor = risk.On ? Theme.Bad : Theme.Dim; }
+        void RiskText() { riskLabel.Text = Unlocked ? (yolo.On ? "YOLO, AT YOUR OWN RISK." : "AT YOUR OWN RISK.") + " Weapons may not work or look wrong. Works through the Mission Editor only, the ground crew leaves such weapons out." : "Both off: only weapons that DCS allows on this station.\nOn: at your own risk."; riskLabel.ForeColor = Unlocked ? Theme.Bad : Theme.Dim; }
 
         // ---- folders and data from DCS
 
